@@ -26,15 +26,15 @@ jobs:
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config \
             zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
 
-           - name: Install Buildozer
+      - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
           pip install "cython<3" setuptools
           pip install git+https://github.com/kivy/buildozer.git
-          
+
       - name: Build APK
         run: |
-          SPEC=$(find . -name buildozer.spec -not -path "*/.buildozer/*" | head -n 1)
+          SPEC=$(find . -name buildozer.spec -not -path "/.buildozer/" | head -n 1)
           if [ -z "$SPEC" ]; then
             echo "buildozer.spec TIDAK DITEMUKAN. Isi repository:"
             ls -R | head -n 80
@@ -48,4 +48,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: catatan-pengeluaran-apk
-          path: "**/bin/*.apk"
+          path: "*/bin/.apk"
