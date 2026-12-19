@@ -32,11 +32,19 @@ jobs:
           pip install buildozer "cython<3" setuptools
 
       - name: Build APK
-        working-directory: pengeluaran
-        run: buildozer -v android debug
+        run: |
+          SPEC=$(find . -name buildozer.spec -not -path "*/.buildozer/*" | head -n 1)
+          if [ -z "$SPEC" ]; then
+            echo "buildozer.spec TIDAK DITEMUKAN. Isi repository:"
+            ls -R | head -n 80
+            exit 1
+          fi
+          echo "Ditemukan di: $SPEC"
+          cd "$(dirname "$SPEC")"
+          buildozer -v android debug
 
       - name: Unggah APK
         uses: actions/upload-artifact@v4
         with:
           name: catatan-pengeluaran-apk
-          path: bin/*.apk
+          path: "**/bin/*.apk"
