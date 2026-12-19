@@ -1,0 +1,478 @@
+#:import hex kivy.utils.get_color_from_hex
+#:import dp kivy.metrics.dp
+#:import sp kivy.metrics.sp
+
+# ====== Palet 3 warna ======
+#:set BG hex('#1B242A')
+#:set SURF hex('#243139')
+#:set SURF2 hex('#2F404A')
+#:set CREAM hex('#F5E4C8')
+#:set TEAL hex('#7EACB5')
+#:set INK hex('#1B242A')
+#:set MUTED (0.961, 0.894, 0.784, 0.62)
+#:set FADED (0.961, 0.894, 0.784, 0.12)
+
+# ====== Komponen dasar ======
+<Lbl>:
+    color: CREAM
+    halign: 'left'
+    valign: 'middle'
+    text_size: self.size
+    font_size: sp(14)
+    shorten: True
+    shorten_from: 'right'
+
+<Icon>:
+    font_name: 'Icons'
+    font_size: sp(18)
+    color: CREAM
+
+<Card>:
+    canvas.before:
+        Color:
+            rgba: self.bg
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.radius]
+
+<HeroCard>:
+    canvas.before:
+        StencilPush
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.radius]
+        StencilUse
+        Color:
+            rgba: self.bg
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: 0.961, 0.894, 0.784, 0.26
+        Ellipse:
+            pos: self.right - dp(120), self.top - dp(100)
+            size: dp(220), dp(220)
+        Color:
+            rgba: 1, 1, 1, 0.12
+        Ellipse:
+            pos: self.right - dp(70), self.top - dp(150)
+            size: dp(130), dp(130)
+        Color:
+            rgba: 0.106, 0.141, 0.165, 0.06
+        Ellipse:
+            pos: self.x - dp(50), self.y - dp(90)
+            size: dp(200), dp(200)
+    canvas.after:
+        StencilUnUse
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.radius]
+        StencilPop
+
+<PillButton>:
+    color: INK
+    bold: True
+    font_size: sp(15)
+    size_hint_y: None
+    height: dp(52)
+    opacity: .85 if self.state == 'down' else 1
+    canvas.before:
+        Color:
+            rgba: self.bg
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height / 2]
+
+<IconBtn>:
+    font_name: 'Icons'
+    font_size: sp(16)
+    size_hint: None, None
+    size: dp(44), dp(44)
+    color: CREAM
+    opacity: .7 if self.state == 'down' else 1
+    canvas.before:
+        Color:
+            rgba: self.bg
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<Avatar>:
+    size_hint: None, None
+    size: dp(46), dp(46)
+    color: INK
+    bold: True
+    font_size: sp(19)
+    canvas.before:
+        Color:
+            rgba: TEAL
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<RoundIcon>:
+    font_name: 'Icons'
+    font_size: sp(17)
+    color: TEAL
+    size_hint: None, None
+    size: dp(44), dp(44)
+    canvas.before:
+        Color:
+            rgba: 0.494, 0.675, 0.71, 0.16
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<MeterBar>:
+    size_hint_y: None
+    height: dp(6)
+    canvas:
+        Color:
+            rgba: FADED
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height / 2]
+        Color:
+            rgba: self.fill
+        RoundedRectangle:
+            pos: self.pos
+            size: max(self.height, self.width * max(0.0, min(1.0, self.ratio))), self.height
+            radius: [self.height / 2]
+
+<Field>:
+    background_normal: ''
+    background_active: ''
+    background_color: 0, 0, 0, 0
+    foreground_color: CREAM
+    hint_text_color: MUTED
+    cursor_color: TEAL
+    selection_color: 0.494, 0.675, 0.71, 0.35
+    multiline: False
+    write_tab: False
+    font_size: sp(16)
+    padding: [dp(4), (self.height - self.line_height) / 2]
+
+# ====== Segmen Harian / Mingguan / Bulanan ======
+<SegBtn>:
+    font_size: sp(13)
+    bold: self.active
+    color: INK if self.active else MUTED
+    active: app.period == self.key
+    canvas.before:
+        Color:
+            rgba: CREAM if self.active else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height / 2]
+
+<SegControl>:
+    size_hint_y: None
+    height: dp(46)
+    padding: dp(4)
+    spacing: dp(4)
+    canvas.before:
+        Color:
+            rgba: SURF
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height / 2]
+
+# ====== Baris transaksi ======
+<TxRow>:
+    size_hint_y: None
+    height: dp(70)
+    padding: dp(13), dp(13)
+    spacing: dp(12)
+    canvas.before:
+        Color:
+            rgba: SURF2 if self.state == 'down' else SURF
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+    RoundIcon:
+        text: root.icon
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(2)
+        Lbl:
+            text: root.title
+            bold: True
+            font_size: sp(15)
+        Lbl:
+            text: root.subtitle
+            color: MUTED
+            font_size: sp(12)
+    Lbl:
+        text: root.amount
+        halign: 'right'
+        bold: True
+        font_size: sp(14)
+        size_hint_x: None
+        width: dp(104)
+
+# ====== Chip kategori ======
+<CatChip>:
+    orientation: 'vertical'
+    padding: dp(4), dp(10)
+    spacing: dp(6)
+    canvas.before:
+        Color:
+            rgba: TEAL if self.selected else SURF
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+    Label:
+        font_name: 'Icons'
+        text: root.icon
+        font_size: sp(18)
+        color: INK if root.selected else TEAL
+    Label:
+        text: root.name
+        font_size: sp(11)
+        bold: root.selected
+        color: INK if root.selected else CREAM
+
+# ====== Navigasi bawah ======
+<NavItem>:
+    orientation: 'vertical'
+    padding: 0, dp(9), 0, dp(6)
+    spacing: dp(3)
+    Label:
+        font_name: 'Icons'
+        text: root.icon
+        font_size: sp(18)
+        color: TEAL if root.active else MUTED
+    Label:
+        text: root.text
+        font_size: sp(11)
+        bold: root.active
+        color: TEAL if root.active else MUTED
+        size_hint_y: None
+        height: dp(14)
+
+<BottomNav>:
+    size_hint_y: None
+    height: dp(66)
+    canvas.before:
+        Color:
+            rgba: SURF
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(26), dp(26), 0, 0]
+
+<Fab>:
+    size_hint: None, None
+    size: dp(62), dp(62)
+    opacity: .85 if self.state == 'down' else 1
+    canvas.before:
+        Color:
+            rgba: BG
+        Ellipse:
+            pos: self.x - dp(7), self.y - dp(7)
+            size: self.width + dp(14), self.height + dp(14)
+        Color:
+            rgba: TEAL
+        Ellipse:
+            pos: self.pos
+            size: self.size
+    Label:
+        font_name: 'Icons'
+        text: '\uf067'
+        color: INK
+        font_size: sp(22)
+        pos_hint: {'x': 0, 'y': 0}
+
+<Toast>:
+    size_hint: None, None
+    size: self.texture_size[0] + dp(44), dp(46)
+    color: INK
+    bold: True
+    font_size: sp(14)
+    canvas.before:
+        Color:
+            rgba: CREAM
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(23)]
+
+# ====== Layar tab (Beranda, Riwayat, Statistik, Profil) ======
+<TabScreen>:
+    ScrollView:
+        bar_width: 0
+        do_scroll_x: False
+        BoxLayout:
+            id: content
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(20), dp(22), dp(20), dp(100)
+            spacing: dp(16)
+
+# ====== Form tambah / ubah ======
+<FormScreen>:
+    ScrollView:
+        bar_width: 0
+        do_scroll_x: False
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(20), dp(22), dp(20), dp(30)
+            spacing: dp(16)
+            BoxLayout:
+                size_hint_y: None
+                height: dp(46)
+                spacing: dp(12)
+                IconBtn:
+                    text: '\uf060'
+                    on_release: app.back()
+                Lbl:
+                    text: root.title
+                    bold: True
+                    font_size: sp(20)
+                IconBtn:
+                    text: '\uf1f8'
+                    opacity: 1 if root.editing else 0
+                    disabled: not root.editing
+                    on_release: root.ask_delete()
+            Card:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: dp(118)
+                padding: dp(20), dp(14)
+                Lbl:
+                    text: 'Nominal pengeluaran'
+                    color: MUTED
+                    font_size: sp(13)
+                    size_hint_y: None
+                    height: dp(22)
+                BoxLayout:
+                    Lbl:
+                        text: 'Rp'
+                        color: TEAL
+                        bold: True
+                        font_size: sp(26)
+                        size_hint_x: None
+                        width: dp(46)
+                    AmountInput:
+                        id: amount
+                        hint_text: '0'
+                        font_size: sp(34)
+            Lbl:
+                text: 'Kategori'
+                bold: True
+                size_hint_y: None
+                height: dp(22)
+            GridLayout:
+                id: cats
+                cols: 4
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_height: dp(72)
+                row_force_default: True
+            Lbl:
+                text: 'Tanggal'
+                bold: True
+                size_hint_y: None
+                height: dp(22)
+            Card:
+                size_hint_y: None
+                height: dp(60)
+                padding: dp(8)
+                spacing: dp(8)
+                IconBtn:
+                    bg: SURF2
+                    text: '\uf053'
+                    pos_hint: {'center_y': .5}
+                    on_release: root.shift_date(-1)
+                Lbl:
+                    text: root.date_text
+                    halign: 'center'
+                    bold: True
+                IconBtn:
+                    bg: SURF2
+                    text: '\uf054'
+                    pos_hint: {'center_y': .5}
+                    opacity: 1 if root.can_next else .25
+                    disabled: not root.can_next
+                    on_release: root.shift_date(1)
+            Card:
+                size_hint_y: None
+                height: dp(58)
+                padding: dp(14), 0
+                Field:
+                    id: note
+                    hint_text: 'Catatan (opsional)'
+            Widget:
+                size_hint_y: None
+                height: dp(4)
+            PillButton:
+                text: 'Simpan'
+                bg: TEAL
+                on_release: root.save()
+
+# ====== Root ======
+<Root>:
+    BoxLayout:
+        orientation: 'vertical'
+        ScreenManager:
+            id: sm
+            HomeScreen:
+                name: 'home'
+            HistoryScreen:
+                name: 'history'
+            StatsScreen:
+                name: 'stats'
+            ProfileScreen:
+                name: 'profile'
+            FormScreen:
+                name: 'form'
+        BottomNav:
+            id: nav
+            NavItem:
+                icon: '\uf015'
+                text: 'Beranda'
+                active: app.tab == 'home'
+                on_release: app.go('home')
+            NavItem:
+                icon: '\uf1da'
+                text: 'Riwayat'
+                active: app.tab == 'history'
+                on_release: app.go('history')
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 0, 0, 0, dp(6)
+                Widget:
+                Label:
+                    text: 'Catat'
+                    font_size: sp(11)
+                    color: MUTED
+                    size_hint_y: None
+                    height: dp(14)
+            NavItem:
+                icon: '\uf200'
+                text: 'Statistik'
+                active: app.tab == 'stats'
+                on_release: app.go('stats')
+            NavItem:
+                icon: '\uf007'
+                text: 'Profil'
+                active: app.tab == 'profile'
+                on_release: app.go('profile')
+    Fab:
+        id: fab
+        pos_hint: {'center_x': .5}
+        y: nav.top - self.height * .62
+        on_release: app.add()
