@@ -26,11 +26,12 @@ jobs:
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config \
             zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake
 
-      - name: Install Buildozer
+           - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
-          pip install buildozer "cython<3" setuptools
-
+          pip install "cython<3" setuptools
+          pip install git+https://github.com/kivy/buildozer.git
+          
       - name: Build APK
         run: |
           SPEC=$(find . -name buildozer.spec -not -path "*/.buildozer/*" | head -n 1)
